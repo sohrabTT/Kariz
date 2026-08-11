@@ -1,0 +1,7 @@
+contact,title,description,category,priority,status,date
+Shelley Kerluke,New packaging option,We would like a more compact packaging option for our smaller orders.,improvement,medium,under_review,2025-06-15
+Leah Boehm,Order tracking API,We need an API to track our orders in our own system.,integration,high,new,2025-07-05
+Margaret Haley,Larger volume discount,We are about to increase our volumes and would like a revised discount structure.,improvement,high,planned,2025-05-25
+Faith Leuschke,Dedicated account portal,An online portal to manage our account and orders would help us a lot.,new_feature,medium,new,2025-04-15
+Robin Fritsch,Reinforced packaging for long distances,Our deliveries to remote sites arrive damaged. Please reinforce the packaging.,improvement,critical,under_review,2025-07-26
+Brett Connelly,Shorter lead times for standard orders,A 2-week lead time on standard orders would transform our planning.,improvement,high,approved,2025-06-30

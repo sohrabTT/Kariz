@@ -1,0 +1,306 @@
+// Test-only Prisma schema for the Atomic CRM database (Supabase/PostgreSQL -> SQLite).
+// Not used by the application. Generate the client with: npx prisma generate
+// Create a local test DB with:              npx prisma db push
+//
+// Mapping notes:
+// - PostgreSQL arrays (bigint[], jsonb[]) are not supported by SQLite, they are stored as Json.
+// - The SQL views of the original schema are modeled as plain tables for test convenience.
+
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Company {
+  id             Int      @id @default(autoincrement())
+  created_at     DateTime @default(now())
+  name           String
+  sector         String?
+  size           Int?
+  linkedin_url   String?
+  website        String?
+  phone_number   String?
+  address        String?
+  zipcode        String?
+  city           String?
+  state_abbr     String?
+  sales_id       Int?
+  context_links  Json?
+  country        String?
+  description    String?
+  revenue        String?
+  tax_identifier String?
+  logo           Json?
+  sale           Sale?    @relation(fields: [sales_id], references: [id])
+  contacts       Contact[]
+  deals          Deal[]
+  complaints     Complaint[]
+  product_requests ProductRequest[]
+  sales_reports  SalesReport[]
+
+  @@map("companies")
+}
+
+model Contact {
+  id             Int       @id @default(autoincrement())
+  first_name     String?
+  last_name      String?
+  gender         String?
+  title          String?
+  background     String?
+  avatar         Json?
+  first_seen     DateTime?
+  last_seen      DateTime?
+  has_newsletter Boolean?
+  status         String?
+  tags           Json?
+  company_id     Int?
+  sales_id       Int?
+  linkedin_url   String?
+  email_jsonb    Json?
+  phone_jsonb    Json?
+  company        Company?  @relation(fields: [company_id], references: [id])
+  sale           Sale?     @relation(fields: [sales_id], references: [id])
+  contact_notes  ContactNote[]
+  tasks          Task[]
+  complaints     Complaint[]
+  product_requests ProductRequest[]
+  sales_reports  SalesReport[]
+
+  @@map("contacts")
+}
+
+model ContactNote {
+  id          Int       @id @default(autoincrement())
+  contact_id  Int
+  text        String?
+  date        DateTime? @default(now())
+  sales_id    Int?
+  status      String?
+  attachments Json?
+  contact     Contact   @relation(fields: [contact_id], references: [id])
+  sale        Sale?     @relation(fields: [sales_id], references: [id])
+
+  @@map("contact_notes")
+}
+
+model Deal {
+  id                    Int       @id @default(autoincrement())
+  name                  String
+  company_id            Int?
+  contact_ids           Json?
+  category              String?
+  stage                 String
+  description           String?
+  amount                Int?
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @default(now())
+  archived_at           DateTime?
+  expected_closing_date DateTime?
+  sales_id              Int?
+  index                 Int?
+  company               Company?  @relation(fields: [company_id], references: [id])
+  sale                  Sale?     @relation(fields: [sales_id], references: [id])
+  deal_notes            DealNote[]
+
+  @@map("deals")
+}
+
+model DealNote {
+  id          Int       @id @default(autoincrement())
+  deal_id     Int
+  type        String?
+  text        String?
+  date        DateTime? @default(now())
+  sales_id    Int?
+  attachments Json?
+  deal        Deal      @relation(fields: [deal_id], references: [id])
+  sale        Sale?     @relation(fields: [sales_id], references: [id])
+
+  @@map("deal_notes")
+}
+
+model Sale {
+  id               Int      @id @default(autoincrement())
+  first_name       String   @default("Pending")
+  last_name        String   @default("Pending")
+  email            String
+  administrator    Boolean
+  user_id          String   @unique
+  avatar           Json?
+  disabled         Boolean  @default(false)
+  companies        Company[]
+  contacts         Contact[]
+  contact_notes    ContactNote[]
+  deals            Deal[]
+  deal_notes       DealNote[]
+  tasks            Task[]
+  complaints       Complaint[]
+  product_requests ProductRequest[]
+  sales_reports    SalesReport[]
+
+  @@map("sales")
+}
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String
+  color String
+
+  @@map("tags")
+}
+
+model Task {
+  id         Int       @id @default(autoincrement())
+  contact_id Int
+  type       String?
+  text       String?
+  due_date   DateTime?
+  done_date  DateTime?
+  sales_id   Int?
+  contact    Contact   @relation(fields: [contact_id], references: [id])
+  sale       Sale?     @relation(fields: [sales_id], references: [id])
+
+  @@map("tasks")
+}
+
+model Complaint {
+  id              Int       @id @default(autoincrement())
+  contact_id      Int
+  company_id      Int?
+  subject         String
+  description     String?
+  category        String?
+  severity        String?
+  status          String    @default("open")
+  resolution_date DateTime?
+  sales_id        Int?
+  created_at      DateTime  @default(now())
+  contact         Contact   @relation(fields: [contact_id], references: [id])
+  company         Company?  @relation(fields: [company_id], references: [id])
+  sale            Sale?     @relation(fields: [sales_id], references: [id])
+
+  @@map("complaints")
+}
+
+model ProductRequest {
+  id          Int       @id @default(autoincrement())
+  contact_id  Int
+  company_id  Int?
+  title       String
+  description String?
+  category    String?
+  priority    String?
+  status      String    @default("new")
+  sales_id    Int?
+  created_at  DateTime  @default(now())
+  contact     Contact   @relation(fields: [contact_id], references: [id])
+  company     Company?  @relation(fields: [company_id], references: [id])
+  sale        Sale?     @relation(fields: [sales_id], references: [id])
+
+  @@map("product_requests")
+}
+
+model SalesReport {
+  id          Int       @id @default(autoincrement())
+  contact_id  Int
+  company_id  Int?
+  title       String
+  report_text String?
+  report_date DateTime? @default(now())
+  sentiment   String?
+  sales_id    Int?
+  created_at  DateTime  @default(now())
+  contact     Contact   @relation(fields: [contact_id], references: [id])
+  company     Company?  @relation(fields: [company_id], references: [id])
+  sale        Sale?     @relation(fields: [sales_id], references: [id])
+
+  @@map("sales_reports")
+}
+
+model Configuration {
+  id     Int  @id @default(1)
+  config Json @default(dbgenerated("'{}'"))
+
+  @@map("configuration")
+}
+
+model FaviconsExcludedDomain {
+  id     Int    @id @default(autoincrement())
+  domain String
+
+  @@map("favicons_excluded_domains")
+}
+
+// The following were SQL views in the original PostgreSQL schema.
+// They are modeled as plain tables so they can be used in local tests.
+
+model ActivityLog {
+  id           String   @id
+  type         String?
+  date         DateTime?
+  company_id   Int?
+  sales_id     Int?
+  company      Json?
+  contact      Json?
+  deal         Json?
+  contact_note Json?
+  deal_note    Json?
+
+  @@map("activity_log")
+}
+
+model CompaniesSummary {
+  id             Int      @id
+  created_at     DateTime?
+  name           String?
+  sector         String?
+  size           Int?
+  linkedin_url   String?
+  website        String?
+  phone_number   String?
+  address        String?
+  zipcode        String?
+  city           String?
+  state_abbr     String?
+  sales_id       Int?
+  context_links  Json?
+  country        String?
+  description    String?
+  revenue        String?
+  tax_identifier String?
+  logo           Json?
+  nb_deals       Int?
+  nb_contacts    Int?
+
+  @@map("companies_summary")
+}
+
+model ContactsSummary {
+  id             Int       @id
+  first_name     String?
+  last_name      String?
+  gender         String?
+  title          String?
+  background     String?
+  avatar         Json?
+  first_seen     DateTime?
+  last_seen      DateTime?
+  has_newsletter Boolean?
+  status         String?
+  tags           Json?
+  company_id     Int?
+  sales_id       Int?
+  linkedin_url   String?
+  email_jsonb    Json?
+  phone_jsonb    Json?
+  email_fts      String?
+  phone_fts      String?
+  company_name   String?
+  nb_tasks       Int?
+
+  @@map("contacts_summary")
+}

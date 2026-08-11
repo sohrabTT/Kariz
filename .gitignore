@@ -1,0 +1,72 @@
+# See https://help.github.com/ignore-files/ for more about ignoring files.
+
+# editors
+.idea/
+*.iml
+.vscode/
+
+# dependencies
+/node_modules
+
+# testing
+/coverage
+__screenshots__
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.production
+.env.development.local
+.env.test.local
+.env.production.local
+.env.development
+.env.e2e
+.eslintcache
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+supabase/.branches
+supabase/.temp
+.supabase-e2e/
+
+dist/
+/lib/
+.env
+*storybook.log
+
+# Shadcn Registry
+public/r/
+
+# Supabase edge function env (contains local credentials)
+supabase/functions/.env
+
+# Prisma test schema (test-only; not part of the application)
+prisma/dev.db
+prisma/dev.db-journal
+prisma/migrations/
+
+# Test artifacts
+.vitest-attachments/
+
+.claude/settings.local.json
+
+# Harness scratch (promotion lock; worktrees + test-results also cleaned at SessionEnd)
+.promote.lock
+# Rendered per-session harness board (render-status hook; cleaned at SessionEnd)
+/.harness/
+
+# Playwright
+.playwright-mcp/
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+*.lock
+ 

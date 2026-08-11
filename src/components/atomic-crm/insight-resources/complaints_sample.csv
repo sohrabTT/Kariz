@@ -1,0 +1,8 @@
+contact,subject,description,category,severity,status,date
+Shelley Kerluke,Delayed shipment,The last order was delivered three days late which delayed our production planning.,delivery,medium,in_progress,2025-06-12
+Leah Boehm,Quality defect on received goods,We received a batch with visible quality issues. Inspection failed on multiple units.,product_quality,high,open,2025-07-02
+Margaret Haley,Invoice discrepancy,The invoice does not match the agreed pricing for the last order.,billing,low,resolved,2025-05-20
+Faith Leuschke,Poor support response time,It took several days to get an answer from support about our order status.,service,medium,resolved,2025-04-11
+Robin Fritsch,Recurring defect,The same defect keeps appearing across consecutive deliveries. This is unacceptable.,product_quality,critical,open,2025-07-25
+Dolores Larson,Unclear delivery schedule,We were never informed about the new delivery schedule and missed our planning window.,delivery,low,closed,2025-03-08
+Brett Connelly,Feature request lost,Our feature request seems to have been lost and we never received any follow-up.,service,high,in_progress,2025-06-30
